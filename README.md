@@ -59,3 +59,7 @@ lib/
 ├── common_button.dart # Reusable custom button widget
 └── main.dart       # App entry point and ProviderScope setup
 ```
+### What's New in v1.1.0
+- Added mandatory email verification before login using Firebase Authentication (`sendEmailVerification`).
+- Added a "Forgot Password?" flow to send password reset links directly from the login screen (`sendPasswordResetEmail`).
+- Updated auth handling to reload user status and sign out unverified sessions automatically.
