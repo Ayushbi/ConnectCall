@@ -68,14 +68,20 @@ class _ContactState extends State<Contact> {
                       left: 20,
                       bottom: 7,
                     ),
-                    child: TextField(
+                    child:
+                    TextField(
                       controller: searchController,
                       onChanged: (value) {
                         setState(() {
                           FilterList = Contacts.where((contact) {
-                            return (contact.displayName ?? "")
-                                .toLowerCase()
-                                .contains(value.toLowerCase());
+                            final name = (contact.displayName ?? "").toLowerCase();
+
+                            final phone = contact.phones
+                                .map((p) => p.number)
+                                .join(" ");
+
+                            return name.contains(value.toLowerCase()) ||
+                                phone.contains(value);
                           }).toList();
                         });
                       },
@@ -87,6 +93,7 @@ class _ContactState extends State<Contact> {
                         ),
                       ),
                     ),
+
                   ),
 
                 Row(

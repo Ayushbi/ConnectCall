@@ -283,13 +283,11 @@ class _RegistrationState extends State<Registration> {
                                         });
                                         if (!context.mounted) return;
                                         if (data == null) {
-                                          ScaffoldMessenger.of(
-                                            context,
-                                          ).showSnackBar(
-                                            SnackBar(
-                                              duration: Duration(seconds: 1),
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(
+                                              duration: Duration(seconds: 3),
                                               content: Text(
-                                                "Registration successful",
+                                                "Registration successful! Please check your email and verify your account.",
                                               ),
                                             ),
                                           );

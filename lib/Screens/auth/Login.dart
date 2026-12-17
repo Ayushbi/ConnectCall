@@ -99,6 +99,43 @@ class _LoginState extends State<Login> {
                             },
                           ),
                         ),
+                        Padding(
+                          padding: EdgeInsets.only(left: 20,
+                            right: MediaQuery.of(context).size.width * 0.6,
+                            top: 10,),
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton(
+                              onPressed: () async {
+                                if (email.text.trim().isEmpty ||
+                                    !email.text.contains('@')) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      duration: Duration(seconds: 1),
+                                      content: Text("Enter a valid email first"),
+                                    ),
+                                  );
+                                  return;
+                                }
+
+                                final result = await Authentication.forgetPassword(
+                                  email.text.trim(),
+                                );
+
+                                if (!context.mounted) return;
+
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      result ?? "Password reset email sent. Check your inbox.",
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Text("Forgot Password?"),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

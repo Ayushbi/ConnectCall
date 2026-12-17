@@ -13,8 +13,8 @@ class Authentication {
       if (email.isNotEmpty && pass.isNotEmpty) {
         final register = await FirebaseAuth.instance
             .createUserWithEmailAndPassword(email: email, password: pass);
-
         if (register.user != null) {
+          await register.user!.sendEmailVerification();
           final user_id = register.user!.uid;
           await db.collection("Phone").doc(user_id).set({
             "email": email,
@@ -46,7 +46,15 @@ class Authentication {
           password: pass,
         );
         if (user.user != null) {
-          return null;
+          await user.user!.reload();
+
+          final currentUser = FirebaseAuth.instance.currentUser;
+          if (currentUser != null && currentUser.emailVerified) {
+            return null;
+          } else {
+            await FirebaseAuth.instance.signOut();
+            return "Please verify your email first";
+          }
         }
         return "Login failed";
       }
@@ -61,7 +69,7 @@ class Authentication {
     }
   }
 
-  Future<Map<String, String>>userDetails() async {
+  Future<Map<String, String>> userDetails() async {
     final user = FirebaseAuth.instance.currentUser;
 
     if (user == null) {
@@ -114,7 +122,6 @@ class Authentication {
     return false;
   }
 
-
   static Future<bool> DeleteAccount({
     required String email,
     required String password,
@@ -137,6 +144,16 @@ class Authentication {
     } catch (e) {
       print("REAUTHENTICATION ERROR: $e");
       return false;
+    }
+  }
+
+  static Future<String?> forgetPassword(String email) async {
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email.trim());
+
+      return null;
+    } on FirebaseAuthException catch (e) {
+      return e.message ?? "Something went wrong";
     }
   }
 }
