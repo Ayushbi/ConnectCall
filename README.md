@@ -14,12 +14,15 @@ A cross-platform Flutter calling and contacts application built with Riverpod, F
 - **Source Code:** [GitHub Repository](https://github.com/Ayushbi/ConnectCall)
 <!-- - **20-Second App Walkthrough:** [Watch Demo](<demo-url>) -->
 
-<!--
 ## App Screenshots
-| Contacts List | Incoming / Outgoing Call | Active Audio Call |
+
+| Login | Contacts | Dialer |
 | :---: | :---: | :---: |
-| <img src="screenshots/screen1.png" width="220" alt="Contacts List" /> | <img src="screenshots/screen2.png" width="220" alt="Call Screen" /> | <img src="screenshots/screen3.png" width="220" alt="Audio Call Screen" /> |
--->
+| <img src="images/login.jpg" width="220" alt="Login" /> | <img src="images/contact_screen.jpg" width="220" alt="Contacts" /> | <img src="images/dialer.jpg" width="220" alt="Dialer" /> |
+
+| Active Call | Call History | Settings |
+| :---: | :---: | :---: |
+| <img src="images/calling_screen.jpg" width="220" alt="Active Call" /> | <img src="images/call_history.jpg" width="220" alt="Call History" /> | <img src="images/settings.jpg" width="220" alt="Settings" /> |
 
 ---
 ## Core Features
