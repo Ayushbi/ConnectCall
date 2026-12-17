@@ -43,7 +43,7 @@
 - **Real-Time Communication:** `flutter_webrtc` (Peer-to-Peer Audio, SDP, ICE Candidates)
 - **Backend & Signaling:** Firebase Cloud Firestore
 - **Sharing & Utilities:** `share_plus` (Invite link sharing)
-- **Tooling & Deployment:** Git, Android Studio, GitHub Releases (Android Release APK)
+- **Tooling & Deployment:** Git, Android Studio, GitHub Releases (Android Release APK).
 
 ---
 
