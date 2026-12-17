@@ -10,6 +10,10 @@
 **ConnectCall** is a cross-platform Flutter audio-calling application built with **WebRTC**, **Riverpod**, and **Firebase**. It allows users to authenticate securely, check registered contacts, search by phone number, manage call history, and make peer-to-peer audio calls.
 
 ---
+## Live Proof (APK & Source)
+- **Android Release APK:** [Download Latest APK (GitHub Releases)](https://github.com/Ayushbi/ConnectCall/releases)
+- **Source Code:** [GitHub Repository](https://github.com/Ayushbi/ConnectCall)
+<!-- - **20-Second App Walkthrough:** [Watch Demo](<demo-url>) -->
 
 ## Core Features
 - **Peer-to-Peer Audio Calling:** Real-time audio calls powered by `flutter_webrtc` with local and remote audio streams.
